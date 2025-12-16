@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title > 💼 Kiran Palanisamy_Portfolio</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --accent-purple:#6b3cff;
+      --accent-dark:#0b0b0d;
+      --muted:#6b6b78;
+      --radius:14px;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 8px 30px rgba(11,11,13,0.08);
+      --ease: cubic-bezier(.2,.9,.3,1);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+
+    /* PAGE BACKGROUND */
+    html,body{
+      height:100%;
+      margin:0;
+      color:var(--accent-dark);
+      background:url("./assets/images/BG.jpg");
+      background-size:cover;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* BACKGROUND OVERLAY FOR READABILITY */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:rgba(255,255,255,0.78);
+      backdrop-filter:blur(2px);
+      z-index:-1;
+    }
+
+    /* Page container */
+    .container{max-width:1200px;margin:48px auto;padding:24px}
+
+    /* Header / nav */
+    .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{font-weight:700;letter-spacing:-0.5px}
+    .brand span{color:var(--accent-purple)}
+    .nav .links{display:flex;gap:14px}
+    .btn-ghost{padding:10px 14px;border-radius:12px;border:1px solid rgba(107,60,255,0.12);font-weight:600;background:white}
+
+    .hero {
+  width: 100%;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #f5f2ff, #e8e6ff);
+  border-radius: 20px;
+}
+
+.hero-content {
+  max-width: 700px;
+  width: 100%;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 18px;
+  background: #5e3ff6;
+  color: #fff;
+  border-radius: 30px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.sub {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #444;
+}
+
+.desc {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #555;
+}
+
+.buttons {
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 30px;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hire {
+  background: #5e3ff6;
+  color: white;
+}
+
+.work {
+  border: 2px solid #5e3ff6;
+  color: #5e3ff6;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 10px;
+}
+
+.lightbox .close,
+.lightbox .nav {
+  position: absolute;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lightbox .close {
+  top: 20px;
+  right: 30px;
+}
+
+.lightbox .prev {
+  left: 30px;
+}
+
+.lightbox .next {
+  right: 30px;
+}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;min-height:420px;background:linear-gradient(180deg, rgba(107,60,255,0.04), rgba(0,0,0,0));padding:28px;border-radius:18px;position:relative;overflow:visible}
+    .hero-left{padding:12px}
+    .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--accent-purple),#2a1dff);color:white;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:18px}
+    h1{font-size:44px;line-height:1.02;margin:0 0 16px;font-weight:800}
+    .sub{color:var(--muted);font-weight:600;margin-bottom:16px}
+    .intro{font-size:15px;color:#333;margin-bottom:20px}
+    .cta{display:flex;gap:12px}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-purple),#2a1dff);color:white;padding:12px 18px;border-radius:12px;font-weight:700;border:none;box-shadow:0 8px 20px rgba(107,60,255,0.14);cursor:pointer;transition:transform .28s var(--ease)}
+    .btn-primary:hover{transform:translateY(-4px)}
+    .btn-outline{background:transparent;border:2px solid var(--accent-purple);color:var(--accent-purple);padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer;transition:all .28s var(--ease)}
+    .btn-outline:hover{background:rgba(107,60,255,0.06)}
+
+    /* Hero right art */
+    .hero-right{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+    .hero-card{width:100%;height:320px;border-radius:16px;background:linear-gradient(180deg,rgba(107,60,255,0.06),rgba(42,29,255,0.02));display:flex;align-items:center;justify-content:center;box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+    .hero-card img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Shapes */
+    .shape-blob{position:absolute;border-radius:22px;filter:blur(28px);opacity:.28}
+    .shape-1{width:220px;height:220px;right:-60px;top:-40px;background:linear-gradient(135deg,var(--accent-purple),#2a1dff)}
+    .shape-2{width:120px;height:120px;left:-40px;bottom:-20px;background:#ffe9ff}
+    .confetti{position:absolute;inset:0;pointer-events:none}
+    .confetti span{position:absolute;width:8px;height:8px;border-radius:2px;opacity:.85;transform:rotate(12deg)}
+
+    /* Sections */
+    section{margin-top:48px}
+    .section-title{display:flex;align-items:end;gap:12px}
+    .section-title h2{font-size:20px;margin:0}
+    .section-sub{color:var(--muted);font-size:13px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border-radius:14px;padding:18px;box-shadow:var(--card-shadow);transition:transform .25s var(--ease);border:1px solid rgba(11,11,13,0.04)}
+    .card:hover{transform:translateY(-6px)}
+
+    .icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,rgba(107,60,255,0.12),rgba(42,29,255,0.06));display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Timeline */
+    .timeline{display:flex;flex-direction:column;gap:18px}
+    .timeline-item{display:flex;gap:16px;align-items:flex-start}
+    .timeline-dot{width:12px;height:12px;border-radius:6px;background:var(--accent-purple);margin-top:6px}
+    .timeline-body{background:rgba(11,11,13,0.03);padding:12px;border-radius:10px}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project-card{height:220px;border-radius:12px;overflow:hidden;position:relative}
+    .project-card .overlay{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:end;backdrop-filter: blur(6px)}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .thumb{height:300px;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,0.04),rgba(0,0,0,0.02));display: block;}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(11,11,13,0.06);font-size:14px}
+    .contact-card{padding:18px;border-radius:14px;background:linear-gradient(180deg,#fff,rgba(107,60,255,0.02));box-shadow:var(--card-shadow)}
+
+    /* Footer */
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr 320px}
+      .projects{grid-template-columns:1fr 1fr}
+      .grid-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:720px){
+      .container{padding:16px;margin:18px auto}
+      .hero{grid-template-columns:1fr;gap:18px;padding:18px}
+      h1{font-size:28px}
+      .projects{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand"><h2>Kiran <span>Palanisamy</span></h2> </div>
+      <nav class="links">
+        <a class="btn-ghost" href="#projects">Projects</a>
+        <a class="btn-ghost" href="#portfolio">Portfolio</a>
+        <a class="btn-ghost" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+  <div class="hero-content">
+    <span class="tag">Graphic Designer</span>
+
+    <h1>Building digital designs,<br> brands & experiences.</h1>
+
+    <p class="sub">Graphic Designer & Visual Creator based in Salem.</p>
+    <p class="desc">I specialize in branding, creative design, layouts, and visual storytelling.</p>
+
+    <div class="buttons">
+      <a href="#" class="btn hire">Hire Me</a>
+      <a href="#" class="btn work">View Work</a>
+    </div>
+  </div>
+
+
+      <div class="confetti">
+        <span style="top:20%;left:10%;background:#6b3cff"></span>
+        <span style="top:40%;left:80%;background:#ff7bff"></span>
+        <span style="top:70%;left:30%;background:#2a1dff"></span>
+      </div>
+  </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-title"><h2>About Me</h2></div>
+      <div class="card" style="margin-top:12px">
+        <p>“Iam a creative, detail-oriented Graphic Designer with experience in branding, marketing creatives, video editing, and print layouts.”</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-title"><h2>Skills</h2><div class="section-sub"></div></div>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="icon">GD</div><div><h3>Graphic Design</h3><p>Branding, Logo Design, Layouts</p></div></div></div>
+        <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="icon">TO</div><div><h3>Tools</h3><p>Photoshop, Illustrator, CorelDRAW, Canva</p></div></div></div>
+        <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="icon">VE</div><div><h3>Video Editing</h3><p>CapCut — Reels, Promo Videos</p></div></div></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-title" style="justify-content:center; text-align:center; margin-bottom:32px;">
+        <h2 style="font-size:34px; font-weight:800; letter-spacing:-0.5px;">Experience</h2>
+      </div>
+
+      <div class="exp-wrapper" style="position:relative; max-width:900px; margin:0 auto; padding-left:40px;">
+        <!-- Vertical line -->
+        <div style="position:absolute; left:20px; top:0; bottom:0; width:2px; background:#d8c9ff;"></div>
+
+        <!-- Recent Job -->
+        <div class="exp-card" style="position:relative; margin-bottom:80px;">
+          <div class="exp-dot" style="position:absolute; left:-31px; top:18px; width:18px; height:18px; background:#a566ff; border-radius:50%; border:3px solid #fff; box-shadow:0 0 6px rgba(0,0,0,0.1);"></div>
+
+          <div class="card" style="padding:24px 28px; border-radius:14px; background:#fff; box-shadow:0 8px 25px rgba(0,0,0,0.06);">
+            <p style="color:#a566ff; font-weight:600; margin:0 0 6px; display:flex; align-items:center; gap:6px;">
+              <span style="font-size:16px;">🕒</span> Recent
+            </p>
+            <h3 style="margin:4px 0 4px; font-size:20px; font-weight:800;">Graphic Designer</h3>
+            <p style="margin:0 0 12px; color:#555; font-weight:600;">First Success Technology</p>
+            <ul style="margin:0; padding-left:18px; line-height:1.6; color:#444;">
+              <li>Designed banners, posters, and social media graphics</li>
+              <li>Created marketing visuals using Canva</li>
+              <li>Edited promotional videos using CapCut</li>
+              <li>Delivered brand-consistent digital content under deadlines</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Previous Job -->
+        <div class="exp-card" style="position:relative; margin-bottom:40px;">
+          <div class="exp-dot" style="position:absolute; left:-31px; top:18px; width:18px; height:18px; background:#a566ff; border-radius:50%; border:3px solid #fff; box-shadow:0 0 6px rgba(0,0,0,0.1);"></div>
+
+          <div class="card" style="padding:24px 28px; border-radius:14px; background:#fff; box-shadow:0 8px 25px rgba(0,0,0,0.06);">
+            <p style="color:#a566ff; font-weight:600; margin:0 0 6px; display:flex; align-items:center; gap:6px;">
+              <span style="font-size:16px;">📁</span> Previous
+            </p>
+            <h3 style="margin:4px 0 4px; font-size:20px; font-weight:800;">Graphic Designer</h3>
+            <p style="margin:0 0 12px; color:#555; font-weight:600;">BM Graphics</p>
+            <ul style="margin:0; padding-left:18px; line-height:1.6; color:#444;">
+              <li>Created visiting cards, brochures, and flex banners</li>
+              <li>Assisted in layout design for print materials</li>
+              <li>Hands-on experience with Photoshop, Illustrator, and CorelDRAW</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-title"><h2>Projects</h2></div>
+      <div class="projects" style="margin-top:12px">
+        <div class="project-card card"><div class="overlay" style="background:url('./assets/images/LOGO.png') center/cover no-repeat;"></div></div>
+        <div class="project-card card"><div class="overlay" style="background:url('./assets/images/social.jpg') center/cover no-repeat;"></div></div>
+        <div class="project-card card"><div class="overlay" style="background:url('./assets/images/visiting\ card.jpg') center/cover no-repeat;"></div></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO GALLERY -->
+<section id="portfolio">
+  <div class="section-title"><h2>Portfolio Gallery</h2></div>
+
+  <div class="gallery" style="margin-top:12px">
+    <img src="./assets/images/portfolio1.jpg" class="thumb" onclick="openLightbox(0)">
+    <img src="./assets/images/portfolio2.jpg" class="thumb" onclick="openLightbox(1)">
+    <img src="./assets/images/portfolio3.jpg" class="thumb" onclick="openLightbox(2)">
+    <img src="./assets/images/portfolio4.jpg" class="thumb" onclick="openLightbox(3)">
+    <img src="./assets/images/portfolio5.jpg" class="thumb" onclick="openLightbox(4)">
+    <img src="./assets/images/portfolio6.jpg" class="thumb" onclick="openLightbox(5)">
+  </div>
+</section>
+
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title"><h2>Contact</h2></div>
+      <div class="contact-grid" style="margin-top:12px">
+        <form class="card" onsubmit="event.preventDefault();alert('Demo form. Add backend to send messages.');">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Your email" required />
+          <textarea rows="5" placeholder="Message" required></textarea>
+          <button class="btn-primary" type="submit">Send Message</button>
+        </form>
+
+        <div class="contact-card">
+          <h3>Direct</h3>
+          <p>Email: <a href="mailto:kiranpalanisamy12@gmail.com">kiranpalanisamy12@gmail.com</a></p>
+          <p>Phone: <a href="tel:+918940799783">8940799783</a></p>
+          <p>LinkedIn: <a href="https://linkedin.com/in/kiranpalanisamy12" target="_blank">linkedin.com/in/kiranpalanisamy12</a></p>
+          <p>Behance: <a href="https://behance.net/kiranpalanisamy" target="_blank">behance.net/kiranpalanisamy</a></p>
+          <p>Resume: <a href="./assets/resume/KIRAN PALANISAMY_RESUME.pdf" download>Click to download Resume</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer><p>© <strong>Kiran Palanisamy</strong> — Graphic Designer • Salem</p></footer>
+  </div>
+  <div class="lightbox" id="lightbox">
+  <span class="close" onclick="closeLightbox()">×</span>
+  <span class="nav prev" onclick="changeImage(-1)">‹</span>
+  <img id="lightbox-img">
+  <span class="nav next" onclick="changeImage(1)">›</span>
+</div>
+<script>
+  const images = [
+    "./assets/images/portfolio1.jpg",
+    "./assets/images/portfolio2.jpg",
+    "./assets/images/portfolio3.jpg",
+    "./assets/images/portfolio4.jpg",
+    "./assets/images/portfolio5.jpg",
+    "./assets/images/portfolio6.jpg"
+  ];
+
+  let currentIndex = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    document.getElementById("lightbox-img").src = images[currentIndex];
+    document.getElementById("lightbox").style.display = "flex";
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+  }
+
+  function changeImage(step) {
+    currentIndex = (currentIndex + step + images.length) % images.length;
+    document.getElementById("lightbox-img").src = images[currentIndex];
+  }
+</script>
+
+</body>
+</html>
